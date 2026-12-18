@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 735" width="1440" height="735"><rect width="100%" height="100%" fill="white"/>
+<text x="45" y="48.2" font-family="Arial" font-size="29" font-weight="bold" fill="#23354a">Уточнення проєктної UML-діаграми DotaLens</text>
+<text x="45" y="85.6" font-family="Arial" font-size="22" font-weight="bold" fill="#23354a">HTTP-вхід і читання результатів</text>
+<text x="752" y="85.6" font-family="Arial" font-size="22" font-weight="bold" fill="#23354a">Виклик сервісу оцінювання A3</text>
+<rect x="45" y="112" width="620" height="138" fill="#ffffff" stroke="#667d95" stroke-width="2"/>
+<rect x="45" y="112" width="620" height="68" fill="#f9efcf" stroke="#667d95" stroke-width="2"/>
+<text x="59" y="133.6" font-family="Arial" font-size="17" font-weight="normal" fill="#23354a">«boundary»</text>
+<text x="59" y="165.4" font-family="Arial" font-size="23" font-weight="bold" fill="#23354a">DotaLensRoutes</text>
+<text x="59" y="208.2" font-family="Arial" font-size="19" font-weight="normal" fill="#23354a">+ імпорт() / + запускАналізу()</text>
+<text x="59" y="239.2" font-family="Arial" font-size="19" font-weight="normal" fill="#23354a">+ запитПерегляду(тип, параметри)</text>
+<rect x="45" y="303" width="620" height="138" fill="#ffffff" stroke="#667d95" stroke-width="2"/>
+<rect x="45" y="303" width="620" height="68" fill="#f9efcf" stroke="#667d95" stroke-width="2"/>
+<text x="59" y="324.6" font-family="Arial" font-size="17" font-weight="normal" fill="#23354a">«control»</text>
+<text x="59" y="356.4" font-family="Arial" font-size="23" font-weight="bold" fill="#23354a">ResultQueryControl</text>
+<text x="59" y="399.2" font-family="Arial" font-size="19" font-weight="normal" fill="#23354a">+ знайтиМатчі(фільтр): Match[]</text>
+<text x="59" y="430.2" font-family="Arial" font-size="19" font-weight="normal" fill="#23354a">+ отриматиРезультат(запит): ResultView</text>
+<rect x="45" y="533" width="285" height="106" fill="#ffffff" stroke="#667d95" stroke-width="2"/>
+<rect x="45" y="533" width="285" height="68" fill="#e4f1e6" stroke="#667d95" stroke-width="2"/>
+<text x="59" y="554.6" font-family="Arial" font-size="17" font-weight="normal" fill="#23354a">«interface»</text>
+<text x="59" y="586.4" font-family="Arial" font-size="23" font-weight="bold" fill="#23354a">MatchRepository</text>
+<text x="59" y="629.2" font-family="Arial" font-size="19" font-weight="normal" fill="#23354a">+ знайтиМатчі(фільтр)</text>
+<rect x="350" y="533" width="315" height="106" fill="#ffffff" stroke="#667d95" stroke-width="2"/>
+<rect x="350" y="533" width="315" height="68" fill="#e4f1e6" stroke="#667d95" stroke-width="2"/>
+<text x="364" y="554.6" font-family="Arial" font-size="17" font-weight="normal" fill="#23354a">«interface»</text>
+<text x="364" y="586.4" font-family="Arial" font-size="23" font-weight="bold" fill="#23354a">AnalysisRunRepository</text>
+<text x="364" y="629.2" font-family="Arial" font-size="19" font-weight="normal" fill="#23354a">+ читатиЗавершені(запит)</text>
+<polyline points="355,250 355,303" fill="none" stroke="#667d95" stroke-width="2.6" stroke-dasharray="8 6"/>
+<polyline points="348.0,290.0 355,303 362.0,290.0" fill="none" stroke="#667d95" stroke-width="2"/>
+<text x="373" y="278.6" font-family="Arial" font-size="17" font-weight="normal" fill="#23354a">перегляд</text>
+<polyline points="190,441 190,533" fill="none" stroke="#667d95" stroke-width="2.6" stroke-dasharray="8 6"/>
+<polyline points="183.0,520.0 190,533 197.0,520.0" fill="none" stroke="#667d95" stroke-width="2"/>
+<text x="61" y="489.6" font-family="Arial" font-size="17" font-weight="normal" fill="#23354a">пошук матчів</text>
+<polyline points="507,441 507,533" fill="none" stroke="#667d95" stroke-width="2.6" stroke-dasharray="8 6"/>
+<polyline points="500.0,520.0 507,533 514.0,520.0" fill="none" stroke="#667d95" stroke-width="2"/>
+<text x="517" y="489.6" font-family="Arial" font-size="17" font-weight="normal" fill="#23354a">завершені спроби</text>
+<rect x="752" y="112" width="620" height="138" fill="#ffffff" stroke="#667d95" stroke-width="2"/>
+<rect x="752" y="112" width="620" height="68" fill="#e6eef8" stroke="#667d95" stroke-width="2"/>
+<text x="766" y="133.6" font-family="Arial" font-size="17" font-weight="normal" fill="#23354a">«service»</text>
+<text x="766" y="165.4" font-family="Arial" font-size="23" font-weight="bold" fill="#23354a">SituationAnalysisService</text>
+<text x="766" y="208.2" font-family="Arial" font-size="19" font-weight="normal" fill="#23354a">+ перевіритиДані(матч, учасник)</text>
+<text x="766" y="239.2" font-family="Arial" font-size="19" font-weight="normal" fill="#23354a">+ оцінитиСитуації(матч, учасник, версія)</text>
+<rect x="752" y="303" width="620" height="106" fill="#ffffff" stroke="#667d95" stroke-width="2"/>
+<rect x="752" y="303" width="620" height="68" fill="#f9efcf" stroke="#667d95" stroke-width="2"/>
+<text x="766" y="324.6" font-family="Arial" font-size="17" font-weight="normal" fill="#23354a">«interface»</text>
+<text x="766" y="356.4" font-family="Arial" font-size="23" font-weight="bold" fill="#23354a">ScoringPort</text>
+<text x="766" y="399.2" font-family="Arial" font-size="19" font-weight="normal" fill="#23354a">+ оцінити(дані, версія): SituationScore[]</text>
+<rect x="752" y="533" width="373" height="106" fill="#ffffff" stroke="#667d95" stroke-width="2"/>
+<rect x="752" y="533" width="373" height="68" fill="#f9efcf" stroke="#667d95" stroke-width="2"/>
+<text x="766" y="554.6" font-family="Arial" font-size="17" font-weight="normal" fill="#23354a">«adapter»</text>
+<text x="766" y="586.4" font-family="Arial" font-size="23" font-weight="bold" fill="#23354a">ScoringHttpClient</text>
+<text x="766" y="629.2" font-family="Arial" font-size="19" font-weight="normal" fill="#23354a">+ оцінити(дані, версія)</text>
+<rect x="1194" y="533" width="178" height="106" fill="#ffffff" stroke="#667d95" stroke-width="2"/>
+<rect x="1194" y="533" width="178" height="68" fill="#eff1f4" stroke="#667d95" stroke-width="2"/>
+<text x="1208" y="554.6" font-family="Arial" font-size="17" font-weight="normal" fill="#23354a">«external service»</text>
+<text x="1208" y="586.4" font-family="Arial" font-size="23" font-weight="bold" fill="#23354a">A3</text>
+<text x="1208" y="629.2" font-family="Arial" font-size="19" font-weight="normal" fill="#23354a">+ POST /score</text>
+<polyline points="1048,250 1048,303" fill="none" stroke="#667d95" stroke-width="2.6" stroke-dasharray="8 6"/>
+<polyline points="1041.0,290.0 1048,303 1055.0,290.0" fill="none" stroke="#667d95" stroke-width="2"/>
+<text x="1068" y="278.6" font-family="Arial" font-size="17" font-weight="normal" fill="#23354a">делегує оцінювання</text>
+<polyline points="929,533 929,409" fill="none" stroke="#667d95" stroke-width="2.6" stroke-dasharray="8 6"/>
+<polygon points="936.0,422.0 929,409 922.0,422.0" fill="white" stroke="#667d95" stroke-width="2"/>
+<text x="945" y="488.6" font-family="Arial" font-size="17" font-weight="normal" fill="#23354a">реалізація</text>
+<polyline points="1125,587 1194,587" fill="none" stroke="#667d95" stroke-width="2.6" stroke-dasharray="8 6"/>
+<polyline points="1181.0,594.0 1194,587 1181.0,580.0" fill="none" stroke="#667d95" stroke-width="2"/>
+<text x="1096" y="662.8" font-family="Arial" font-size="16" font-weight="normal" fill="#23354a">HTTP/JSON</text>
+<text x="45" y="694.4" font-family="Arial" font-size="18" font-weight="normal" fill="#23354a">Жовті заголовки: нові класи й інтерфейс ЛР № 8. Операції читання уточнено в наявних репозиторіях.</text>
+<text x="45" y="721.4" font-family="Arial" font-size="18" font-weight="normal" fill="#23354a">Пунктир зі звичайною стрілкою: залежність. Порожній трикутник: реалізація інтерфейсу.</text>
+</svg>

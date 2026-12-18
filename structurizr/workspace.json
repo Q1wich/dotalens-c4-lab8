@@ -1,0 +1,1437 @@
+{
+  "configuration": {},
+  "description": "Архітектура системи інтелектуального аналізу матчів Dota 2",
+  "documentation": {},
+  "id": 0,
+  "model": {
+    "deploymentNodes": [
+      {
+        "children": [
+          {
+            "containerInstances": [
+              {
+                "containerId": "6",
+                "environment": "Production",
+                "id": "51",
+                "instanceId": 1,
+                "properties": {
+                  "structurizr.dsl.identifier": "webProd"
+                },
+                "relationships": [
+                  {
+                    "description": "Запитує імпорт, аналіз або перегляд результатів",
+                    "destinationId": "55",
+                    "id": "56",
+                    "linkedRelationshipId": "28",
+                    "sourceId": "51",
+                    "technology": "HTTPS/REST"
+                  },
+                  {
+                    "description": "Відкриває сайт і надсилає /api",
+                    "destinationId": "53",
+                    "id": "66",
+                    "sourceId": "51",
+                    "tags": "Relationship",
+                    "technology": "HTTPS"
+                  }
+                ],
+                "tags": "Container Instance"
+              }
+            ],
+            "description": "Виконує клієнтський застосунок.",
+            "environment": "Production",
+            "id": "50",
+            "instances": "1",
+            "name": "Браузер",
+            "properties": {
+              "structurizr.dsl.identifier": "browser"
+            },
+            "tags": "Element,Deployment Node",
+            "technology": "Веббраузер"
+          }
+        ],
+        "description": "Робочий комп'ютер користувача.",
+        "environment": "Production",
+        "id": "49",
+        "instances": "1",
+        "name": "Пристрій користувача",
+        "properties": {
+          "structurizr.dsl.identifier": "client"
+        },
+        "tags": "Element,Deployment Node",
+        "technology": "Клієнтська ОС"
+      },
+      {
+        "children": [
+          {
+            "containerInstances": [
+              {
+                "containerId": "7",
+                "environment": "Production",
+                "id": "55",
+                "instanceId": 1,
+                "properties": {
+                  "structurizr.dsl.identifier": "apiProd"
+                },
+                "relationships": [
+                  {
+                    "description": "Передає дані для оцінювання та отримує оцінки",
+                    "destinationId": "57",
+                    "id": "58",
+                    "linkedRelationshipId": "30",
+                    "sourceId": "55",
+                    "technology": "HTTP/JSON (localhost у Production)"
+                  },
+                  {
+                    "description": "Читає та записує матчі, спроби й результати",
+                    "destinationId": "61",
+                    "id": "62",
+                    "linkedRelationshipId": "31",
+                    "sourceId": "55",
+                    "technology": "SQL (протокол MySQL, TCP)"
+                  },
+                  {
+                    "description": "Запитує статистику завершеного матчу",
+                    "destinationId": "64",
+                    "id": "65",
+                    "linkedRelationshipId": "29",
+                    "sourceId": "55",
+                    "technology": "HTTPS/JSON"
+                  }
+                ],
+                "tags": "Container Instance"
+              },
+              {
+                "containerId": "19",
+                "environment": "Production",
+                "id": "57",
+                "instanceId": 1,
+                "properties": {
+                  "structurizr.dsl.identifier": "mlProd"
+                },
+                "tags": "Container Instance"
+              }
+            ],
+            "description": "Окремі процеси API та A3; API викликає A3 через localhost.",
+            "environment": "Production",
+            "id": "54",
+            "instances": "1",
+            "name": "Середовище Python",
+            "properties": {
+              "structurizr.dsl.identifier": "runtime"
+            },
+            "tags": "Element,Deployment Node",
+            "technology": "Python, Uvicorn"
+          }
+        ],
+        "description": "Приймає зовнішні HTTPS-запити та виконує серверні процеси.",
+        "environment": "Production",
+        "id": "52",
+        "infrastructureNodes": [
+          {
+            "description": "Роздає статичні файли React і пересилає /api до DotaLens API.",
+            "environment": "Production",
+            "id": "53",
+            "name": "Nginx",
+            "properties": {
+              "structurizr.dsl.identifier": "nginx"
+            },
+            "relationships": [
+              {
+                "description": "Проксує /api",
+                "destinationId": "55",
+                "id": "67",
+                "sourceId": "53",
+                "tags": "Relationship",
+                "technology": "HTTP (localhost)"
+              }
+            ],
+            "tags": "Element,Infrastructure Node",
+            "technology": "Nginx"
+          }
+        ],
+        "instances": "1",
+        "name": "VM застосунку",
+        "properties": {
+          "structurizr.dsl.identifier": "appVm"
+        },
+        "tags": "Element,Deployment Node",
+        "technology": "Linux"
+      },
+      {
+        "children": [
+          {
+            "containerInstances": [
+              {
+                "containerId": "20",
+                "environment": "Production",
+                "id": "61",
+                "instanceId": 1,
+                "properties": {
+                  "structurizr.dsl.identifier": "dbProd"
+                },
+                "tags": "Container Instance"
+              }
+            ],
+            "description": "СУБД приймає запити лише від API в приватній мережі.",
+            "environment": "Production",
+            "id": "60",
+            "instances": "1",
+            "name": "MySQL у приватній мережі",
+            "properties": {
+              "structurizr.dsl.identifier": "mysqlRuntime"
+            },
+            "tags": "Element,Deployment Node",
+            "technology": "MySQL"
+          }
+        ],
+        "description": "Приватний вузол даних. Резервні копії зберігаються поза цією VM.",
+        "environment": "Production",
+        "id": "59",
+        "instances": "1",
+        "name": "VM даних",
+        "properties": {
+          "structurizr.dsl.identifier": "dataVm"
+        },
+        "tags": "Element,Deployment Node",
+        "technology": "Linux"
+      },
+      {
+        "description": "Зовнішнє середовище, поза керуванням DotaLens.",
+        "environment": "Production",
+        "id": "63",
+        "instances": "1",
+        "name": "Інфраструктура OpenDota",
+        "properties": {
+          "structurizr.dsl.identifier": "provider"
+        },
+        "softwareSystemInstances": [
+          {
+            "environment": "Production",
+            "id": "64",
+            "instanceId": 1,
+            "properties": {
+              "structurizr.dsl.identifier": "openProd"
+            },
+            "softwareSystemId": "4",
+            "tags": "Software System Instance"
+          }
+        ],
+        "tags": "Element,Deployment Node",
+        "technology": "Керована зовнішнім постачальником"
+      }
+    ],
+    "people": [
+      {
+        "description": "Аналізує власні матчі й шукає, що покращити.",
+        "id": "1",
+        "name": "Гравець",
+        "properties": {
+          "structurizr.dsl.identifier": "player"
+        },
+        "relationships": [
+          {
+            "description": "Імпортує й аналізує матчі",
+            "destinationId": "5",
+            "id": "21",
+            "sourceId": "1",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Запитує реплей у Dota 2",
+            "destinationId": "3",
+            "id": "23",
+            "sourceId": "1",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Вводить дані й переглядає результати",
+            "destinationId": "6",
+            "id": "26",
+            "sourceId": "1",
+            "tags": "Relationship",
+            "technology": "HTTPS"
+          }
+        ],
+        "tags": "Element,Person"
+      },
+      {
+        "description": "Вивчає матчі й тенденції для порівняння.",
+        "id": "2",
+        "name": "Аналітик",
+        "properties": {
+          "structurizr.dsl.identifier": "analyst"
+        },
+        "relationships": [
+          {
+            "description": "Імпортує й аналізує матчі",
+            "destinationId": "5",
+            "id": "22",
+            "sourceId": "2",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Запитує реплей у Dota 2",
+            "destinationId": "3",
+            "id": "24",
+            "sourceId": "2",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Вводить дані й переглядає результати",
+            "destinationId": "6",
+            "id": "27",
+            "sourceId": "2",
+            "tags": "Relationship",
+            "technology": "HTTPS"
+          }
+        ],
+        "tags": "Element,Person"
+      }
+    ],
+    "softwareSystems": [
+      {
+        "description": "Джерело файлів реплеїв завершених матчів.",
+        "documentation": {},
+        "id": "3",
+        "name": "Dota 2",
+        "properties": {
+          "structurizr.dsl.identifier": "game"
+        },
+        "tags": "Element,Software System,External"
+      },
+      {
+        "description": "Надає статистику завершених матчів за їхніми ідентифікаторами.",
+        "documentation": {},
+        "id": "4",
+        "name": "OpenDota",
+        "properties": {
+          "structurizr.dsl.identifier": "openDota"
+        },
+        "tags": "Element,Software System,External"
+      },
+      {
+        "containers": [
+          {
+            "description": "Імпорт, вибір матчу й гравця, відображення результатів і тенденцій.",
+            "documentation": {},
+            "id": "6",
+            "name": "Вебзастосунок",
+            "properties": {
+              "structurizr.dsl.identifier": "web"
+            },
+            "relationships": [
+              {
+                "description": "Запитує імпорт, аналіз або перегляд результатів",
+                "destinationId": "7",
+                "id": "28",
+                "properties": {
+                  "structurizr.dsl.identifier": "webApi"
+                },
+                "sourceId": "6",
+                "tags": "Relationship,LogicalWebApi",
+                "technology": "HTTPS/REST"
+              },
+              {
+                "description": "Надсилає запити",
+                "destinationId": "8",
+                "id": "32",
+                "sourceId": "6",
+                "tags": "Relationship",
+                "technology": "HTTPS/REST"
+              }
+            ],
+            "tags": "Element,Container,Browser",
+            "technology": "React, TypeScript"
+          },
+          {
+            "components": [
+              {
+                "description": "Приймають запити й повертають результати.",
+                "documentation": {},
+                "group": "Представлення",
+                "id": "8",
+                "name": "HTTP-маршрути",
+                "properties": {
+                  "structurizr.dsl.identifier": "routes"
+                },
+                "relationships": [
+                  {
+                    "description": "Отримує поточного користувача",
+                    "destinationId": "9",
+                    "id": "33",
+                    "sourceId": "8",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Запускає імпорт",
+                    "destinationId": "10",
+                    "id": "34",
+                    "sourceId": "8",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Запускає аналіз",
+                    "destinationId": "11",
+                    "id": "35",
+                    "sourceId": "8",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Запитує результати",
+                    "destinationId": "14",
+                    "id": "36",
+                    "sourceId": "8",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "FastAPI"
+              },
+              {
+                "description": "Надає поточного користувача.",
+                "documentation": {},
+                "group": "Представлення",
+                "id": "9",
+                "name": "Контекст сесії",
+                "properties": {
+                  "structurizr.dsl.identifier": "session"
+                },
+                "tags": "Element,Component",
+                "technology": "Python"
+              },
+              {
+                "description": "Імпортує або доповнює матч.",
+                "documentation": {},
+                "group": "Застосунок",
+                "id": "10",
+                "name": "Керування імпортом",
+                "properties": {
+                  "structurizr.dsl.identifier": "imports"
+                },
+                "relationships": [
+                  {
+                    "description": "Зчитує реплей",
+                    "destinationId": "15",
+                    "id": "37",
+                    "sourceId": "10",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Запитує статистику",
+                    "destinationId": "16",
+                    "id": "38",
+                    "sourceId": "10",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Зберігає матч",
+                    "destinationId": "18",
+                    "id": "39",
+                    "sourceId": "10",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python"
+              },
+              {
+                "description": "Запускає аналіз і керує станом спроби.",
+                "documentation": {},
+                "group": "Застосунок",
+                "id": "11",
+                "name": "Керування аналізом",
+                "properties": {
+                  "structurizr.dsl.identifier": "analysis"
+                },
+                "relationships": [
+                  {
+                    "description": "Керує спробою",
+                    "destinationId": "18",
+                    "id": "40",
+                    "sourceId": "11",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Запитує оцінки",
+                    "destinationId": "12",
+                    "id": "41",
+                    "sourceId": "11",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Виконує включений UC-03",
+                    "destinationId": "13",
+                    "id": "42",
+                    "sourceId": "11",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python"
+              },
+              {
+                "description": "Перевіряє дані й викликає ScoringPort.",
+                "documentation": {},
+                "group": "Застосунок",
+                "id": "12",
+                "name": "Підготовка й оцінювання ситуацій",
+                "properties": {
+                  "structurizr.dsl.identifier": "situation"
+                },
+                "relationships": [
+                  {
+                    "description": "Викликає ScoringPort",
+                    "destinationId": "17",
+                    "id": "43",
+                    "sourceId": "12",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python"
+              },
+              {
+                "description": "Формує знахідки й рекомендації.",
+                "documentation": {},
+                "group": "Застосунок",
+                "id": "13",
+                "name": "Виявлення помилок і патернів",
+                "properties": {
+                  "structurizr.dsl.identifier": "findings"
+                },
+                "relationships": [
+                  {
+                    "description": "Читає й записує результати",
+                    "destinationId": "18",
+                    "id": "44",
+                    "sourceId": "13",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python"
+              },
+              {
+                "description": "Шукає матчі та читає завершені результати.",
+                "documentation": {},
+                "group": "Застосунок",
+                "id": "14",
+                "name": "Запити перегляду",
+                "properties": {
+                  "structurizr.dsl.identifier": "queries"
+                },
+                "relationships": [
+                  {
+                    "description": "Читає завершені результати",
+                    "destinationId": "18",
+                    "id": "45",
+                    "sourceId": "14",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python"
+              },
+              {
+                "description": "Перевіряє та розбирає реплей.",
+                "documentation": {},
+                "group": "Інфраструктура",
+                "id": "15",
+                "name": "Читач реплеїв",
+                "properties": {
+                  "structurizr.dsl.identifier": "replay"
+                },
+                "tags": "Element,Component",
+                "technology": "Python"
+              },
+              {
+                "description": "Нормалізує статистику. Реалізує MatchStatsPort.",
+                "documentation": {},
+                "group": "Інфраструктура",
+                "id": "16",
+                "name": "Адаптер OpenDota",
+                "properties": {
+                  "structurizr.dsl.identifier": "openAdapter"
+                },
+                "relationships": [
+                  {
+                    "description": "Запитує статистику за ID матчу",
+                    "destinationId": "4",
+                    "id": "46",
+                    "sourceId": "16",
+                    "tags": "Relationship",
+                    "technology": "HTTPS/JSON"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python, HTTP-клієнт"
+              },
+              {
+                "description": "Реалізує ScoringPort. Викликає A3.",
+                "documentation": {},
+                "group": "Інфраструктура",
+                "id": "17",
+                "name": "Адаптер A3",
+                "properties": {
+                  "structurizr.dsl.identifier": "scoring"
+                },
+                "relationships": [
+                  {
+                    "description": "Передає дані й версію моделі, отримує оцінки",
+                    "destinationId": "19",
+                    "id": "47",
+                    "sourceId": "17",
+                    "tags": "Relationship",
+                    "technology": "HTTP/JSON"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python, HTTP-клієнт"
+              },
+              {
+                "description": "Читають і записують дані через MySQL.",
+                "documentation": {},
+                "group": "Інфраструктура",
+                "id": "18",
+                "name": "Репозиторії MySQL",
+                "properties": {
+                  "structurizr.dsl.identifier": "repos"
+                },
+                "relationships": [
+                  {
+                    "description": "Виконує запити й транзакції",
+                    "destinationId": "20",
+                    "id": "48",
+                    "sourceId": "18",
+                    "tags": "Relationship",
+                    "technology": "SQL (протокол MySQL, TCP)"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python, драйвер MySQL"
+              }
+            ],
+            "description": "Розбирає реплеї без постійного збереження файлів, керує імпортом, аналізом і переглядом результатів.",
+            "documentation": {},
+            "id": "7",
+            "name": "DotaLens API",
+            "properties": {
+              "structurizr.dsl.identifier": "api"
+            },
+            "relationships": [
+              {
+                "description": "Запитує статистику завершеного матчу",
+                "destinationId": "4",
+                "id": "29",
+                "sourceId": "7",
+                "tags": "Relationship",
+                "technology": "HTTPS/JSON"
+              },
+              {
+                "description": "Передає дані для оцінювання та отримує оцінки",
+                "destinationId": "19",
+                "id": "30",
+                "properties": {
+                  "structurizr.dsl.identifier": "apiMl"
+                },
+                "sourceId": "7",
+                "tags": "Relationship",
+                "technology": "HTTP/JSON (localhost у Production)"
+              },
+              {
+                "description": "Читає та записує матчі, спроби й результати",
+                "destinationId": "20",
+                "id": "31",
+                "properties": {
+                  "structurizr.dsl.identifier": "apiDb"
+                },
+                "sourceId": "7",
+                "tags": "Relationship",
+                "technology": "SQL (протокол MySQL, TCP)"
+              }
+            ],
+            "tags": "Element,Container",
+            "technology": "Python, FastAPI"
+          },
+          {
+            "description": "Обчислює оцінки ігрових ситуацій заданою версією моделі. Не пише в базу.",
+            "documentation": {},
+            "id": "19",
+            "name": "Сервіс оцінювання A3",
+            "properties": {
+              "structurizr.dsl.identifier": "ml"
+            },
+            "tags": "Element,Container",
+            "technology": "Python, FastAPI"
+          },
+          {
+            "description": "Матчі, учасники, події, спроби аналізу та результати за схемою ЛР №4.",
+            "documentation": {},
+            "id": "20",
+            "name": "База даних DotaLens",
+            "properties": {
+              "structurizr.dsl.identifier": "db"
+            },
+            "tags": "Element,Container,Database",
+            "technology": "MySQL"
+          }
+        ],
+        "description": "Імпортує дані матчів, оцінює гру та формує знахідки й рекомендації.",
+        "documentation": {},
+        "id": "5",
+        "name": "DotaLens",
+        "properties": {
+          "structurizr.dsl.identifier": "dota"
+        },
+        "relationships": [
+          {
+            "description": "Запитує статистику за ID матчу",
+            "destinationId": "4",
+            "id": "25",
+            "sourceId": "5",
+            "tags": "Relationship"
+          }
+        ],
+        "tags": "Element,Software System"
+      }
+    ]
+  },
+  "name": "DotaLens / ЛР №8",
+  "properties": {
+    "structurizr.inspection.error": "21",
+    "structurizr.dsl": "d29ya3NwYWNlICJEb3RhTGVucyAvINCb0KAg4oSWOCIgItCQ0YDRhdGW0YLQtdC60YLRg9GA0LAg0YHQuNGB0YLQtdC80Lgg0ZbQvdGC0LXQu9C10LrRgtGD0LDQu9GM0L3QvtCz0L4g0LDQvdCw0LvRltC30YMg0LzQsNGC0YfRltCyIERvdGEgMiIgew0KICAgICFpbXBsaWVkUmVsYXRpb25zaGlwcyBmYWxzZQ0KICAgIG1vZGVsIHsNCiAgICAgICAgcGxheWVyID0gcGVyc29uICLQk9GA0LDQstC10YbRjCIgItCQ0L3QsNC70ZbQt9GD0ZQg0LLQu9Cw0YHQvdGWINC80LDRgtGH0ZYg0Lkg0YjRg9C60LDRlCwg0YnQviDQv9C+0LrRgNCw0YnQuNGC0LguIg0KICAgICAgICBhbmFseXN0ID0gcGVyc29uICLQkNC90LDQu9GW0YLQuNC6IiAi0JLQuNCy0YfQsNGUINC80LDRgtGH0ZYg0Lkg0YLQtdC90LTQtdC90YbRltGXINC00LvRjyDQv9C+0YDRltCy0L3Rj9C90L3Rjy4iDQogICAgICAgIGdhbWUgPSBzb2Z0d2FyZVN5c3RlbSAiRG90YSAyIiAi0JTQttC10YDQtdC70L4g0YTQsNC50LvRltCyINGA0LXQv9C70LXRl9CyINC30LDQstC10YDRiNC10L3QuNGFINC80LDRgtGH0ZbQsi4iICJFeHRlcm5hbCINCiAgICAgICAgb3BlbkRvdGEgPSBzb2Z0d2FyZVN5c3RlbSAiT3BlbkRvdGEiICLQndCw0LTQsNGUINGB0YLQsNGC0LjRgdGC0LjQutGDINC30LDQstC10YDRiNC10L3QuNGFINC80LDRgtGH0ZbQsiDQt9CwINGX0YXQvdGW0LzQuCDRltC00LXQvdGC0LjRhNGW0LrQsNGC0L7RgNCw0LzQuC4iICJFeHRlcm5hbCINCg0KICAgICAgICBkb3RhID0gc29mdHdhcmVTeXN0ZW0gIkRvdGFMZW5zIiAi0IbQvNC/0L7RgNGC0YPRlCDQtNCw0L3RliDQvNCw0YLRh9GW0LIsINC+0YbRltC90Y7RlCDQs9GA0YMg0YLQsCDRhNC+0YDQvNGD0ZQg0LfQvdCw0YXRltC00LrQuCDQuSDRgNC10LrQvtC80LXQvdC00LDRhtGW0ZcuIiB7DQogICAgICAgICAgICB3ZWIgPSBjb250YWluZXIgItCS0LXQsdC30LDRgdGC0L7RgdGD0L3QvtC6IiAi0IbQvNC/0L7RgNGCLCDQstC40LHRltGAINC80LDRgtGH0YMg0Lkg0LPRgNCw0LLRhtGPLCDQstGW0LTQvtCx0YDQsNC20LXQvdC90Y8g0YDQtdC30YPQu9GM0YLQsNGC0ZbQsiDRliDRgtC10L3QtNC10L3RhtGW0LkuIiAiUmVhY3QsIFR5cGVTY3JpcHQiICJCcm93c2VyIg0KICAgICAgICAgICAgYXBpID0gY29udGFpbmVyICJEb3RhTGVucyBBUEkiICLQoNC+0LfQsdC40YDQsNGUINGA0LXQv9C70LXRlyDQsdC10Lcg0L/QvtGB0YLRltC50L3QvtCz0L4g0LfQsdC10YDQtdC20LXQvdC90Y8g0YTQsNC50LvRltCyLCDQutC10YDRg9GUINGW0LzQv9C+0YDRgtC+0LwsINCw0L3QsNC70ZbQt9C+0Lwg0ZYg0L/QtdGA0LXQs9C70Y/QtNC+0Lwg0YDQtdC30YPQu9GM0YLQsNGC0ZbQsi4iICJQeXRob24sIEZhc3RBUEkiIHsNCiAgICAgICAgICAgICAgICBncm91cCAi0J/RgNC10LTRgdGC0LDQstC70LXQvdC90Y8iIHsNCiAgICAgICAgICAgICAgICAgICAgcm91dGVzID0gY29tcG9uZW50ICJIVFRQLdC80LDRgNGI0YDRg9GC0LgiICLQn9GA0LjQudC80LDRjtGC0Ywg0LfQsNC/0LjRgtC4INC5INC/0L7QstC10YDRgtCw0Y7RgtGMINGA0LXQt9GD0LvRjNGC0LDRgtC4LiIgIkZhc3RBUEkiDQogICAgICAgICAgICAgICAgICAgIHNlc3Npb24gPSBjb21wb25lbnQgItCa0L7QvdGC0LXQutGB0YIg0YHQtdGB0ZbRlyIgItCd0LDQtNCw0ZQg0L/QvtGC0L7Rh9C90L7Qs9C+INC60L7RgNC40YHRgtGD0LLQsNGH0LAuIiAiUHl0aG9uIg0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICBncm91cCAi0JfQsNGB0YLQvtGB0YPQvdC+0LoiIHsNCiAgICAgICAgICAgICAgICAgICAgaW1wb3J0cyA9IGNvbXBvbmVudCAi0JrQtdGA0YPQstCw0L3QvdGPINGW0LzQv9C+0YDRgtC+0LwiICLQhtC80L/QvtGA0YLRg9GUINCw0LHQviDQtNC+0L/QvtCy0L3RjtGUINC80LDRgtGHLiIgIlB5dGhvbiINCiAgICAgICAgICAgICAgICAgICAgYW5hbHlzaXMgPSBjb21wb25lbnQgItCa0LXRgNGD0LLQsNC90L3RjyDQsNC90LDQu9GW0LfQvtC8IiAi0JfQsNC/0YPRgdC60LDRlCDQsNC90LDQu9GW0Lcg0ZYg0LrQtdGA0YPRlCDRgdGC0LDQvdC+0Lwg0YHQv9GA0L7QsdC4LiIgIlB5dGhvbiINCiAgICAgICAgICAgICAgICAgICAgc2l0dWF0aW9uID0gY29tcG9uZW50ICLQn9GW0LTQs9C+0YLQvtCy0LrQsCDQuSDQvtGG0ZbQvdGO0LLQsNC90L3RjyDRgdC40YLRg9Cw0YbRltC5IiAi0J/QtdGA0LXQstGW0YDRj9GUINC00LDQvdGWINC5INCy0LjQutC70LjQutCw0ZQgU2NvcmluZ1BvcnQuIiAiUHl0aG9uIg0KICAgICAgICAgICAgICAgICAgICBmaW5kaW5ncyA9IGNvbXBvbmVudCAi0JLQuNGP0LLQu9C10L3QvdGPINC/0L7QvNC40LvQvtC6INGWINC/0LDRgtC10YDQvdGW0LIiICLQpNC+0YDQvNGD0ZQg0LfQvdCw0YXRltC00LrQuCDQuSDRgNC10LrQvtC80LXQvdC00LDRhtGW0ZcuIiAiUHl0aG9uIg0KICAgICAgICAgICAgICAgICAgICBxdWVyaWVzID0gY29tcG9uZW50ICLQl9Cw0L/QuNGC0Lgg0L/QtdGA0LXQs9C70Y/QtNGDIiAi0KjRg9C60LDRlCDQvNCw0YLRh9GWINGC0LAg0YfQuNGC0LDRlCDQt9Cw0LLQtdGA0YjQtdC90ZYg0YDQtdC30YPQu9GM0YLQsNGC0LguIiAiUHl0aG9uIg0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgICAgICBncm91cCAi0IbQvdGE0YDQsNGB0YLRgNGD0LrRgtGD0YDQsCIgew0KICAgICAgICAgICAgICAgICAgICByZXBsYXkgPSBjb21wb25lbnQgItCn0LjRgtCw0Ycg0YDQtdC/0LvQtdGX0LIiICLQn9C10YDQtdCy0ZbRgNGP0ZQg0YLQsCDRgNC+0LfQsdC40YDQsNGUINGA0LXQv9C70LXQuS4iICJQeXRob24iDQogICAgICAgICAgICAgICAgICAgIG9wZW5BZGFwdGVyID0gY29tcG9uZW50ICLQkNC00LDQv9GC0LXRgCBPcGVuRG90YSIgItCd0L7RgNC80LDQu9GW0LfRg9GUINGB0YLQsNGC0LjRgdGC0LjQutGDLiDQoNC10LDQu9GW0LfRg9GUIE1hdGNoU3RhdHNQb3J0LiIgIlB5dGhvbiwgSFRUUC3QutC70ZbRlNC90YIiDQogICAgICAgICAgICAgICAgICAgIHNjb3JpbmcgPSBjb21wb25lbnQgItCQ0LTQsNC/0YLQtdGAIEEzIiAi0KDQtdCw0LvRltC30YPRlCBTY29yaW5nUG9ydC4g0JLQuNC60LvQuNC60LDRlCBBMy4iICJQeXRob24sIEhUVFAt0LrQu9GW0ZTQvdGCIg0KICAgICAgICAgICAgICAgICAgICByZXBvcyA9IGNvbXBvbmVudCAi0KDQtdC/0L7Qt9C40YLQvtGA0ZbRlyBNeVNRTCIgItCn0LjRgtCw0Y7RgtGMINGWINC30LDQv9C40YHRg9GO0YLRjCDQtNCw0L3RliDRh9C10YDQtdC3IE15U1FMLiIgIlB5dGhvbiwg0LTRgNCw0LnQstC10YAgTXlTUUwiDQogICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgbWwgPSBjb250YWluZXIgItCh0LXRgNCy0ZbRgSDQvtGG0ZbQvdGO0LLQsNC90L3RjyBBMyIgItCe0LHRh9C40YHQu9GO0ZQg0L7RhtGW0L3QutC4INGW0LPRgNC+0LLQuNGFINGB0LjRgtGD0LDRhtGW0Lkg0LfQsNC00LDQvdC+0Y4g0LLQtdGA0YHRltGU0Y4g0LzQvtC00LXQu9GWLiDQndC1INC/0LjRiNC1INCyINCx0LDQt9GDLiIgIlB5dGhvbiwgRmFzdEFQSSINCiAgICAgICAgICAgIGRiID0gY29udGFpbmVyICLQkdCw0LfQsCDQtNCw0L3QuNGFIERvdGFMZW5zIiAi0JzQsNGC0YfRliwg0YPRh9Cw0YHQvdC40LrQuCwg0L/QvtC00ZbRlywg0YHQv9GA0L7QsdC4INCw0L3QsNC70ZbQt9GDINGC0LAg0YDQtdC30YPQu9GM0YLQsNGC0Lgg0LfQsCDRgdGF0LXQvNC+0Y4g0JvQoCDihJY0LiIgIk15U1FMIiAiRGF0YWJhc2UiDQogICAgICAgIH0NCg0KICAgICAgICBwbGF5ZXIgLT4gZG90YSAi0IbQvNC/0L7RgNGC0YPRlCDQuSDQsNC90LDQu9GW0LfRg9GUINC80LDRgtGH0ZYiDQogICAgICAgIGFuYWx5c3QgLT4gZG90YSAi0IbQvNC/0L7RgNGC0YPRlCDQuSDQsNC90LDQu9GW0LfRg9GUINC80LDRgtGH0ZYiDQogICAgICAgIHBsYXllciAtPiBnYW1lICLQl9Cw0L/QuNGC0YPRlCDRgNC10L/Qu9C10Lkg0YMgRG90YSAyIg0KICAgICAgICBhbmFseXN0IC0+IGdhbWUgItCX0LDQv9C40YLRg9GUINGA0LXQv9C70LXQuSDRgyBEb3RhIDIiDQogICAgICAgIGRvdGEgLT4gb3BlbkRvdGEgItCX0LDQv9C40YLRg9GUINGB0YLQsNGC0LjRgdGC0LjQutGDINC30LAgSUQg0LzQsNGC0YfRgyINCg0KICAgICAgICBwbGF5ZXIgLT4gd2ViICLQktCy0L7QtNC40YLRjCDQtNCw0L3RliDQuSDQv9C10YDQtdCz0LvRj9C00LDRlCDRgNC10LfRg9C70YzRgtCw0YLQuCIgIkhUVFBTIg0KICAgICAgICBhbmFseXN0IC0+IHdlYiAi0JLQstC+0LTQuNGC0Ywg0LTQsNC90ZYg0Lkg0L/QtdGA0LXQs9C70Y/QtNCw0ZQg0YDQtdC30YPQu9GM0YLQsNGC0LgiICJIVFRQUyINCiAgICAgICAgd2ViQXBpID0gd2ViIC0+IGFwaSAi0JfQsNC/0LjRgtGD0ZQg0ZbQvNC/0L7RgNGCLCDQsNC90LDQu9GW0Lcg0LDQsdC+INC/0LXRgNC10LPQu9GP0LQg0YDQtdC30YPQu9GM0YLQsNGC0ZbQsiIgIkhUVFBTL1JFU1QiICJMb2dpY2FsV2ViQXBpIg0KICAgICAgICBhcGkgLT4gb3BlbkRvdGEgItCX0LDQv9C40YLRg9GUINGB0YLQsNGC0LjRgdGC0LjQutGDINC30LDQstC10YDRiNC10L3QvtCz0L4g0LzQsNGC0YfRgyIgIkhUVFBTL0pTT04iDQogICAgICAgIGFwaU1sID0gYXBpIC0+IG1sICLQn9C10YDQtdC00LDRlCDQtNCw0L3RliDQtNC70Y8g0L7RhtGW0L3RjtCy0LDQvdC90Y8g0YLQsCDQvtGC0YDQuNC80YPRlCDQvtGG0ZbQvdC60LgiICJIVFRQL0pTT04gKGxvY2FsaG9zdCDRgyBQcm9kdWN0aW9uKSINCiAgICAgICAgYXBpRGIgPSBhcGkgLT4gZGIgItCn0LjRgtCw0ZQg0YLQsCDQt9Cw0L/QuNGB0YPRlCDQvNCw0YLRh9GWLCDRgdC/0YDQvtCx0Lgg0Lkg0YDQtdC30YPQu9GM0YLQsNGC0LgiICJTUUwgKNC/0YDQvtGC0L7QutC+0LsgTXlTUUwsIFRDUCkiDQoNCiAgICAgICAgd2ViIC0+IHJvdXRlcyAi0J3QsNC00YHQuNC70LDRlCDQt9Cw0L/QuNGC0LgiICJIVFRQUy9SRVNUIg0KICAgICAgICByb3V0ZXMgLT4gc2Vzc2lvbiAi0J7RgtGA0LjQvNGD0ZQg0L/QvtGC0L7Rh9C90L7Qs9C+INC60L7RgNC40YHRgtGD0LLQsNGH0LAiDQogICAgICAgIHJvdXRlcyAtPiBpbXBvcnRzICLQl9Cw0L/Rg9GB0LrQsNGUINGW0LzQv9C+0YDRgiINCiAgICAgICAgcm91dGVzIC0+IGFuYWx5c2lzICLQl9Cw0L/Rg9GB0LrQsNGUINCw0L3QsNC70ZbQtyINCiAgICAgICAgcm91dGVzIC0+IHF1ZXJpZXMgItCX0LDQv9C40YLRg9GUINGA0LXQt9GD0LvRjNGC0LDRgtC4Ig0KICAgICAgICBpbXBvcnRzIC0+IHJlcGxheSAi0JfRh9C40YLRg9GUINGA0LXQv9C70LXQuSINCiAgICAgICAgaW1wb3J0cyAtPiBvcGVuQWRhcHRlciAi0JfQsNC/0LjRgtGD0ZQg0YHRgtCw0YLQuNGB0YLQuNC60YMiDQogICAgICAgIGltcG9ydHMgLT4gcmVwb3MgItCX0LHQtdGA0ZbQs9Cw0ZQg0LzQsNGC0YciDQogICAgICAgIGFuYWx5c2lzIC0+IHJlcG9zICLQmtC10YDRg9GUINGB0L/RgNC+0LHQvtGOIg0KICAgICAgICBhbmFseXNpcyAtPiBzaXR1YXRpb24gItCX0LDQv9C40YLRg9GUINC+0YbRltC90LrQuCINCiAgICAgICAgYW5hbHlzaXMgLT4gZmluZGluZ3MgItCS0LjQutC+0L3Rg9GUINCy0LrQu9GO0YfQtdC90LjQuSBVQy0wMyINCiAgICAgICAgc2l0dWF0aW9uIC0+IHNjb3JpbmcgItCS0LjQutC70LjQutCw0ZQgU2NvcmluZ1BvcnQiDQogICAgICAgIGZpbmRpbmdzIC0+IHJlcG9zICLQp9C40YLQsNGUINC5INC30LDQv9C40YHRg9GUINGA0LXQt9GD0LvRjNGC0LDRgtC4Ig0KICAgICAgICBxdWVyaWVzIC0+IHJlcG9zICLQp9C40YLQsNGUINC30LDQstC10YDRiNC10L3RliDRgNC10LfRg9C70YzRgtCw0YLQuCINCiAgICAgICAgb3BlbkFkYXB0ZXIgLT4gb3BlbkRvdGEgItCX0LDQv9C40YLRg9GUINGB0YLQsNGC0LjRgdGC0LjQutGDINC30LAgSUQg0LzQsNGC0YfRgyIgIkhUVFBTL0pTT04iDQogICAgICAgIHNjb3JpbmcgLT4gbWwgItCf0LXRgNC10LTQsNGUINC00LDQvdGWINC5INCy0LXRgNGB0ZbRjiDQvNC+0LTQtdC70ZYsINC+0YLRgNC40LzRg9GUINC+0YbRltC90LrQuCIgIkhUVFAvSlNPTiINCiAgICAgICAgcmVwb3MgLT4gZGIgItCS0LjQutC+0L3Rg9GUINC30LDQv9C40YLQuCDQuSDRgtGA0LDQvdC30LDQutGG0ZbRlyIgIlNRTCAo0L/RgNC+0YLQvtC60L7QuyBNeVNRTCwgVENQKSINCg0KICAgICAgICBkZXBsb3ltZW50RW52aXJvbm1lbnQgIlByb2R1Y3Rpb24iIHsNCiAgICAgICAgICAgIGNsaWVudCA9IGRlcGxveW1lbnROb2RlICLQn9GA0LjRgdGC0YDRltC5INC60L7RgNC40YHRgtGD0LLQsNGH0LAiICLQoNC+0LHQvtGH0LjQuSDQutC+0LzQvyfRjtGC0LXRgCDQutC+0YDQuNGB0YLRg9Cy0LDRh9CwLiIgItCa0LvRltGU0L3RgtGB0YzQutCwINCe0KEiIHsNCiAgICAgICAgICAgICAgICBicm93c2VyID0gZGVwbG95bWVudE5vZGUgItCR0YDQsNGD0LfQtdGAIiAi0JLQuNC60L7QvdGD0ZQg0LrQu9GW0ZTQvdGC0YHRjNC60LjQuSDQt9Cw0YHRgtC+0YHRg9C90L7Qui4iICLQktC10LHQsdGA0LDRg9C30LXRgCIgew0KICAgICAgICAgICAgICAgICAgICB3ZWJQcm9kID0gY29udGFpbmVySW5zdGFuY2Ugd2ViDQogICAgICAgICAgICAgICAgfQ0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgYXBwVm0gPSBkZXBsb3ltZW50Tm9kZSAiVk0g0LfQsNGB0YLQvtGB0YPQvdC60YMiICLQn9GA0LjQudC80LDRlCDQt9C+0LLQvdGW0YjQvdGWIEhUVFBTLdC30LDQv9C40YLQuCDRgtCwINCy0LjQutC+0L3Rg9GUINGB0LXRgNCy0LXRgNC90ZYg0L/RgNC+0YbQtdGB0LguIiAiTGludXgiIHsNCiAgICAgICAgICAgICAgICBuZ2lueCA9IGluZnJhc3RydWN0dXJlTm9kZSAiTmdpbngiICLQoNC+0LfQtNCw0ZQg0YHRgtCw0YLQuNGH0L3RliDRhNCw0LnQu9C4IFJlYWN0INGWINC/0LXRgNC10YHQuNC70LDRlCAvYXBpINC00L4gRG90YUxlbnMgQVBJLiIgIk5naW54Ig0KICAgICAgICAgICAgICAgIHJ1bnRpbWUgPSBkZXBsb3ltZW50Tm9kZSAi0KHQtdGA0LXQtNC+0LLQuNGJ0LUgUHl0aG9uIiAi0J7QutGA0LXQvNGWINC/0YDQvtGG0LXRgdC4IEFQSSDRgtCwIEEzOyBBUEkg0LLQuNC60LvQuNC60LDRlCBBMyDRh9C10YDQtdC3IGxvY2FsaG9zdC4iICJQeXRob24sIFV2aWNvcm4iIHsNCiAgICAgICAgICAgICAgICAgICAgYXBpUHJvZCA9IGNvbnRhaW5lckluc3RhbmNlIGFwaQ0KICAgICAgICAgICAgICAgICAgICBtbFByb2QgPSBjb250YWluZXJJbnN0YW5jZSBtbA0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGRhdGFWbSA9IGRlcGxveW1lbnROb2RlICJWTSDQtNCw0L3QuNGFIiAi0J/RgNC40LLQsNGC0L3QuNC5INCy0YPQt9C+0Lsg0LTQsNC90LjRhS4g0KDQtdC30LXRgNCy0L3RliDQutC+0L/RltGXINC30LHQtdGA0ZbQs9Cw0Y7RgtGM0YHRjyDQv9C+0LfQsCDRhtGW0ZTRjiBWTS4iICJMaW51eCIgew0KICAgICAgICAgICAgICAgIG15c3FsUnVudGltZSA9IGRlcGxveW1lbnROb2RlICJNeVNRTCDRgyDQv9GA0LjQstCw0YLQvdGW0Lkg0LzQtdGA0LXQttGWIiAi0KHQo9CR0JQg0L/RgNC40LnQvNCw0ZQg0LfQsNC/0LjRgtC4INC70LjRiNC1INCy0ZbQtCBBUEkg0LIg0L/RgNC40LLQsNGC0L3RltC5INC80LXRgNC10LbRli4iICJNeVNRTCIgew0KICAgICAgICAgICAgICAgICAgICBkYlByb2QgPSBjb250YWluZXJJbnN0YW5jZSBkYg0KICAgICAgICAgICAgICAgIH0NCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIHByb3ZpZGVyID0gZGVwbG95bWVudE5vZGUgItCG0L3RhNGA0LDRgdGC0YDRg9C60YLRg9GA0LAgT3BlbkRvdGEiICLQl9C+0LLQvdGW0YjQvdGUINGB0LXRgNC10LTQvtCy0LjRidC1LCDQv9C+0LfQsCDQutC10YDRg9Cy0LDQvdC90Y/QvCBEb3RhTGVucy4iICLQmtC10YDQvtCy0LDQvdCwINC30L7QstC90ZbRiNC90ZbQvCDQv9C+0YHRgtCw0YfQsNC70YzQvdC40LrQvtC8IiB7DQogICAgICAgICAgICAgICAgb3BlblByb2QgPSBzb2Z0d2FyZVN5c3RlbUluc3RhbmNlIG9wZW5Eb3RhDQogICAgICAgICAgICB9DQogICAgICAgICAgICB3ZWJQcm9kIC0+IG5naW54ICLQktGW0LTQutGA0LjQstCw0ZQg0YHQsNC50YIg0ZYg0L3QsNC00YHQuNC70LDRlCAvYXBpIiAiSFRUUFMiDQogICAgICAgICAgICBuZ2lueCAtPiBhcGlQcm9kICLQn9GA0L7QutGB0YPRlCAvYXBpIiAiSFRUUCAobG9jYWxob3N0KSINCiAgICAgICAgfQ0KICAgIH0NCiAgICB2aWV3cyB7DQogICAgICAgIHN5c3RlbUNvbnRleHQgZG90YSAiQ29udGV4dCIgItCh0LjRgdGC0LXQvNC90LjQuSDQutC+0L3RgtC10LrRgdGCIERvdGFMZW5zIiB7DQogICAgICAgICAgICBpbmNsdWRlIHBsYXllciBhbmFseXN0IGdhbWUgb3BlbkRvdGEgZG90YQ0KICAgICAgICAgICAgYXV0b0xheW91dCBscg0KICAgICAgICAgICAgdGl0bGUgIkRvdGFMZW5zIOKAlCDRgdC40YHRgtC10LzQvdC40Lkg0LrQvtC90YLQtdC60YHRgiINCiAgICAgICAgICAgIHByb3BlcnRpZXMgew0KICAgICAgICAgICAgICAgICJzdHJ1Y3R1cml6ci5tZXRhZGF0YSIgImZhbHNlIg0KICAgICAgICAgICAgfQ0KICAgICAgICB9DQogICAgICAgIGNvbnRhaW5lciBkb3RhICJDb250YWluZXJzIiAi0JrQvtC90YLQtdC50L3QtdGA0Lgg0YLQsCDQv9GA0L7RgtC+0LrQvtC70LggRG90YUxlbnMiIHsNCiAgICAgICAgICAgIGluY2x1ZGUgcGxheWVyIGFuYWx5c3Qgd2ViIGFwaSBtbCBkYiBvcGVuRG90YQ0KICAgICAgICAgICAgYXV0b0xheW91dCBscg0KICAgICAgICAgICAgdGl0bGUgIkRvdGFMZW5zIOKAlCDQutC+0L3RgtC10LnQvdC10YDQuCINCiAgICAgICAgICAgIHByb3BlcnRpZXMgew0KICAgICAgICAgICAgICAgICJzdHJ1Y3R1cml6ci5tZXRhZGF0YSIgImZhbHNlIg0KICAgICAgICAgICAgfQ0KICAgICAgICB9DQogICAgICAgIGNvbXBvbmVudCBhcGkgIkFwaUNvbXBvbmVudHMiICLQn9GA0LXQtNGB0YLQsNCy0LvQtdC90L3Rjywg0LvQvtCz0ZbQutCwINC30LDRgdGC0L7RgdGD0L3QutGDINGC0LAg0ZbQvdGE0YDQsNGB0YLRgNGD0LrRgtGD0YDQsCBEb3RhTGVucyBBUEkiIHsNCiAgICAgICAgICAgIGluY2x1ZGUgKg0KICAgICAgICAgICAgdGl0bGUgIkRvdGFMZW5zIEFQSSDigJQg0LrQvtC80L/QvtC90LXQvdGC0LgiDQogICAgICAgICAgICBwcm9wZXJ0aWVzIHsNCiAgICAgICAgICAgICAgICAic3RydWN0dXJpenIubWV0YWRhdGEiICJmYWxzZSINCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KICAgICAgICBkeW5hbWljIGRvdGEgIlVDMDIiICLQo9GB0L/RltGI0L3QuNC5INCw0L3QsNC70ZbQtyDQvNCw0YLRh9GDINC3INC/0YDQuNC00LDRgtC90L7RjiDRltGB0YLQvtGA0ZbRlNGOOyDQutGA0L7QutC4IDfigJM4INCy0LjQutC+0L3Rg9GO0YLRjNGB0Y8g0LIg0LzQtdC20LDRhSDQstC60LvRjtGH0LXQvdC+0LPQviBVQy0wMy4iIHsNCiAgICAgICAgICAgIHBsYXllciAtPiB3ZWIgItCe0LHQuNGA0LDRlCDQvNCw0YLRhyDRliDQs9GA0LDQstGG0Y8iDQogICAgICAgICAgICB3ZWJBcGkgItCf0LXRgNC10LTQsNGUIElEINGC0LAg0YHQu9C+0YIiDQogICAgICAgICAgICBhcGlEYiAi0KfQuNGC0LDRlCDQvNCw0YLRhywg0YPRh9Cw0YHQvdC40LrQsCDQuSDQv9C+0LTRltGXIg0KICAgICAgICAgICAgYXBpRGIgItCX0LDQv9C40YHRg9GUINGB0L/RgNC+0LHRgzogcnVubmluZyINCiAgICAgICAgICAgIGFwaU1sICLQl9Cw0L/QuNGC0YPRlCDQvtGG0ZbQvdC60Lgg0LzQvtC00LXQu9GWIg0KICAgICAgICAgICAgYXBpRGIgItCX0LHQtdGA0ZbQs9Cw0ZQg0L7RhtGW0L3QutC4Ig0KICAgICAgICAgICAgYXBpRGIgItCn0LjRgtCw0ZQg0ZbRgdGC0L7RgNGW0Y4g0LPRgNCw0LLRhtGPIg0KICAgICAgICAgICAgYXBpRGIgItCX0LDQv9C40YHRg9GUINGA0LXQt9GD0LvRjNGC0LDRgtC4IFVDLTAzIg0KICAgICAgICAgICAgYXBpRGIgItCh0YLQsNCy0LjRgtGMIGNvbXBsZXRlZCINCiAgICAgICAgICAgIHRpdGxlICJEb3RhTGVucyDigJQgVUMtMDIgwqvQn9GA0L7QsNC90LDQu9GW0LfRg9Cy0LDRgtC4INC80LDRgtGHwrsiDQogICAgICAgICAgICBwcm9wZXJ0aWVzIHsNCiAgICAgICAgICAgICAgICAic3RydWN0dXJpenIubWV0YWRhdGEiICJmYWxzZSINCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KICAgICAgICBkZXBsb3ltZW50ICogIlByb2R1Y3Rpb24iICJQcm9kdWN0aW9uRGVwbG95bWVudCIgItCX0LDQv9C70LDQvdC+0LLQsNC90LUg0YDQvtCx0L7Rh9C1INGA0L7Qt9Cz0L7RgNGC0LDQvdC90Y8gRG90YUxlbnMiIHsNCiAgICAgICAgICAgIGluY2x1ZGUgKg0KICAgICAgICAgICAgZXhjbHVkZSAid2ViUHJvZCAtPiBhcGlQcm9kIg0KDQogICAgICAgICAgICB0aXRsZSAiRG90YUxlbnMg4oCUINGA0L7Qt9Cz0L7RgNGC0LDQvdC90Y8gUHJvZHVjdGlvbiINCiAgICAgICAgICAgIHByb3BlcnRpZXMgew0KICAgICAgICAgICAgICAgICJzdHJ1Y3R1cml6ci5tZXRhZGF0YSIgImZhbHNlIg0KICAgICAgICAgICAgfQ0KICAgICAgICB9DQogICAgICAgIHN0eWxlcyB7DQogICAgICAgICAgICBlbGVtZW50ICJQZXJzb24iIHsNCiAgICAgICAgICAgICAgICBzaGFwZSBQZXJzb24NCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMxNzM2NWQNCiAgICAgICAgICAgICAgICBjb2xvciAjZmZmZmZmDQogICAgICAgICAgICB9DQogICAgICAgICAgICBlbGVtZW50ICJTb2Z0d2FyZSBTeXN0ZW0iIHsNCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMyNDU3OGUNCiAgICAgICAgICAgICAgICBjb2xvciAjZmZmZmZmDQogICAgICAgICAgICB9DQogICAgICAgICAgICBlbGVtZW50ICJFeHRlcm5hbCIgew0KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzU2NjE2ZA0KICAgICAgICAgICAgICAgIGNvbG9yICNmZmZmZmYNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGVsZW1lbnQgIkNvbnRhaW5lciIgew0KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzM5N2NiNw0KICAgICAgICAgICAgICAgIGNvbG9yICNmZmZmZmYNCiAgICAgICAgICAgIH0NCiAgICAgICAgICAgIGVsZW1lbnQgIkJyb3dzZXIiIHsNCiAgICAgICAgICAgICAgICBzaGFwZSBXZWJCcm93c2VyDQogICAgICAgICAgICB9DQogICAgICAgICAgICBlbGVtZW50ICJEYXRhYmFzZSIgew0KICAgICAgICAgICAgICAgIHNoYXBlIEN5bGluZGVyDQogICAgICAgICAgICB9DQogICAgICAgICAgICBlbGVtZW50ICJDb21wb25lbnQiIHsNCiAgICAgICAgICAgICAgICB3aWR0aCAzNDANCiAgICAgICAgICAgICAgICBoZWlnaHQgMjM4DQogICAgICAgICAgICAgICAgZm9udFNpemUgMjYNCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICNkOGVhZmENCiAgICAgICAgICAgICAgICBjb2xvciAjMTYyYjQ0DQogICAgICAgICAgICB9DQogICAgICAgICAgICBlbGVtZW50ICJJbmZyYXN0cnVjdHVyZSBOb2RlIiB7DQogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjZTdlY2YyDQogICAgICAgICAgICAgICAgY29sb3IgIzE3MmQ0NQ0KICAgICAgICAgICAgfQ0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJSZWxhdGlvbnNoaXAiIHsNCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyNA0KICAgICAgICAgICAgICAgIHdpZHRoIDE5NQ0KICAgICAgICAgICAgICAgIGNvbG9yICM0NzU2NmENCiAgICAgICAgICAgIH0NCiAgICAgICAgfQ0KICAgIH0NCn0NCg==",
+    "structurizr.inspection.info": "0",
+    "structurizr.inspection.ignore": "0",
+    "structurizr.inspection.warning": "0"
+  },
+  "views": {
+    "componentViews": [
+      {
+        "containerId": "7",
+        "description": "Представлення, логіка застосунку та інфраструктура DotaLens API",
+        "elements": [
+          {
+            "id": "4",
+            "x": 610,
+            "y": 2897
+          },
+          {
+            "id": "6",
+            "x": 1130,
+            "y": 152
+          },
+          {
+            "id": "8",
+            "x": 1145,
+            "y": 592
+          },
+          {
+            "id": "9",
+            "x": 1795,
+            "y": 592
+          },
+          {
+            "id": "10",
+            "x": 250,
+            "y": 1027
+          },
+          {
+            "id": "11",
+            "x": 1135,
+            "y": 1027
+          },
+          {
+            "id": "12",
+            "x": 1845,
+            "y": 1447
+          },
+          {
+            "id": "13",
+            "x": 1145,
+            "y": 1447
+          },
+          {
+            "id": "14",
+            "x": 2085,
+            "y": 1027
+          },
+          {
+            "id": "15",
+            "x": 170,
+            "y": 1927
+          },
+          {
+            "id": "16",
+            "x": 640,
+            "y": 1927
+          },
+          {
+            "id": "17",
+            "x": 1845,
+            "y": 1927
+          },
+          {
+            "id": "18",
+            "x": 1145,
+            "y": 1927
+          },
+          {
+            "id": "19",
+            "x": 1815,
+            "y": 2392
+          },
+          {
+            "id": "20",
+            "x": 1115,
+            "y": 2392
+          }
+        ],
+        "externalContainerBoundariesVisible": false,
+        "key": "ApiComponents",
+        "name": "Component View: DotaLens - DotaLens API",
+        "order": 3,
+        "properties": {
+          "structurizr.metadata": "false"
+        },
+        "relationships": [
+          {
+            "id": "32"
+          },
+          {
+            "id": "33"
+          },
+          {
+            "id": "34",
+            "vertices": [
+              {
+                "x": 830,
+                "y": 897
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "id": "35",
+            "position": 73
+          },
+          {
+            "id": "36",
+            "vertices": [
+              {
+                "x": 1785,
+                "y": 897
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "id": "37",
+            "vertices": [
+              {
+                "x": 315,
+                "y": 1627
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "id": "38"
+          },
+          {
+            "id": "39",
+            "vertices": [
+              {
+                "x": 525,
+                "y": 1532
+              },
+              {
+                "x": 960,
+                "y": 1697
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "id": "40",
+            "vertices": [
+              {
+                "x": 1015,
+                "y": 1347
+              },
+              {
+                "x": 1015,
+                "y": 1792
+              },
+              {
+                "x": 1115,
+                "y": 1842
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "id": "41",
+            "vertices": [
+              {
+                "x": 1655,
+                "y": 1312
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "id": "42"
+          },
+          {
+            "id": "43"
+          },
+          {
+            "id": "44"
+          },
+          {
+            "id": "45",
+            "vertices": [
+              {
+                "x": 2245,
+                "y": 1312
+              },
+              {
+                "x": 2245,
+                "y": 1732
+              },
+              {
+                "x": 1625,
+                "y": 1817
+              }
+            ],
+            "routing": "Direct",
+            "position": 26
+          },
+          {
+            "id": "46"
+          },
+          {
+            "id": "47"
+          },
+          {
+            "id": "48"
+          }
+        ],
+        "title": "DotaLens API — компоненти",
+        "dimensions": {
+          "width": 2750,
+          "height": 3390
+        }
+      }
+    ],
+    "configuration": {
+      "styles": {
+        "elements": [
+          {
+            "shape": "WebBrowser",
+            "tag": "Browser"
+          },
+          {
+            "background": "#d8eafa",
+            "color": "#162b44",
+            "fontSize": 26,
+            "height": 238,
+            "tag": "Component",
+            "width": 340
+          },
+          {
+            "background": "#397cb7",
+            "color": "#ffffff",
+            "tag": "Container"
+          },
+          {
+            "shape": "Cylinder",
+            "tag": "Database"
+          },
+          {
+            "background": "#56616d",
+            "color": "#ffffff",
+            "tag": "External"
+          },
+          {
+            "background": "#e7ecf2",
+            "color": "#172d45",
+            "tag": "Infrastructure Node"
+          },
+          {
+            "background": "#17365d",
+            "color": "#ffffff",
+            "shape": "Person",
+            "tag": "Person"
+          },
+          {
+            "background": "#24578e",
+            "color": "#ffffff",
+            "tag": "Software System"
+          }
+        ],
+        "relationships": [
+          {
+            "color": "#47566a",
+            "fontSize": 24,
+            "tag": "Relationship",
+            "width": 195
+          }
+        ]
+      },
+      "terminology": {}
+    },
+    "containerViews": [
+      {
+        "automaticLayout": {
+          "edgeSeparation": 50,
+          "nodeSeparation": 50,
+          "rankDirection": "LeftRight",
+          "rankSeparation": 100,
+          "vertices": true
+        },
+        "description": "Контейнери та протоколи DotaLens",
+        "elements": [
+          {
+            "id": "1",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "2",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "4",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "6",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "7",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "19",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "20",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "externalSoftwareSystemBoundariesVisible": false,
+        "key": "Containers",
+        "name": "Container View: DotaLens",
+        "order": 2,
+        "properties": {
+          "structurizr.metadata": "false"
+        },
+        "relationships": [
+          {
+            "id": "26"
+          },
+          {
+            "id": "27"
+          },
+          {
+            "id": "28"
+          },
+          {
+            "id": "29"
+          },
+          {
+            "id": "30"
+          },
+          {
+            "id": "31"
+          }
+        ],
+        "softwareSystemId": "5",
+        "title": "DotaLens — контейнери"
+      }
+    ],
+    "deploymentViews": [
+      {
+        "description": "Заплановане робоче розгортання DotaLens",
+        "elements": [
+          {
+            "id": "49",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "50",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "51",
+            "x": 160,
+            "y": 490
+          },
+          {
+            "id": "52",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "53",
+            "x": 905,
+            "y": 490
+          },
+          {
+            "id": "54",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "55",
+            "x": 1440,
+            "y": 490
+          },
+          {
+            "id": "57",
+            "x": 2100,
+            "y": 270
+          },
+          {
+            "id": "59",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "60",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "61",
+            "x": 2050,
+            "y": 1080
+          },
+          {
+            "id": "63",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "64",
+            "x": 880,
+            "y": 1080
+          }
+        ],
+        "environment": "Production",
+        "key": "ProductionDeployment",
+        "name": "Deployment View: Production",
+        "order": 5,
+        "properties": {
+          "structurizr.metadata": "false"
+        },
+        "relationships": [
+          {
+            "id": "58"
+          },
+          {
+            "id": "62",
+            "vertices": [
+              {
+                "x": 1890,
+                "y": 950
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "id": "65",
+            "vertices": [
+              {
+                "x": 1530,
+                "y": 980
+              },
+              {
+                "x": 1310,
+                "y": 1060
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "id": "66"
+          },
+          {
+            "id": "67"
+          }
+        ],
+        "title": "DotaLens — розгортання Production",
+        "dimensions": {
+          "width": 2780,
+          "height": 1680
+        }
+      }
+    ],
+    "dynamicViews": [
+      {
+        "description": "Успішний аналіз матчу з придатною історією; кроки 7–8 виконуються в межах включеного UC-03.",
+        "elementId": "5",
+        "elements": [
+          {
+            "id": "1",
+            "x": 70,
+            "y": 706
+          },
+          {
+            "id": "6",
+            "x": 690,
+            "y": 706
+          },
+          {
+            "id": "7",
+            "x": 1310,
+            "y": 706
+          },
+          {
+            "id": "19",
+            "x": 2470,
+            "y": 75
+          },
+          {
+            "id": "20",
+            "x": 2520,
+            "y": 806
+          }
+        ],
+        "externalBoundariesVisible": false,
+        "key": "UC02",
+        "name": "Dynamic View: DotaLens",
+        "order": 4,
+        "properties": {
+          "structurizr.metadata": "false"
+        },
+        "relationships": [
+          {
+            "description": "Обирає матч і гравця",
+            "id": "26",
+            "order": "1",
+            "response": false
+          },
+          {
+            "description": "Передає ID та слот",
+            "id": "28",
+            "order": "2",
+            "response": false
+          },
+          {
+            "description": "Читає матч, учасника й події",
+            "id": "31",
+            "order": "3",
+            "response": false,
+            "vertices": [
+              {
+                "x": 1850,
+                "y": 446
+              },
+              {
+                "x": 2290,
+                "y": 446
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "description": "Записує спробу: running",
+            "id": "31",
+            "order": "4",
+            "response": false,
+            "vertices": [
+              {
+                "x": 1850,
+                "y": 586
+              },
+              {
+                "x": 2290,
+                "y": 586
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "description": "Запитує оцінки моделі",
+            "id": "30",
+            "order": "5",
+            "response": false,
+            "vertices": [
+              {
+                "x": 2090,
+                "y": 205
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "description": "Зберігає оцінки",
+            "id": "31",
+            "order": "6",
+            "response": false,
+            "vertices": [
+              {
+                "x": 1850,
+                "y": 727
+              },
+              {
+                "x": 2290,
+                "y": 727
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "description": "Читає історію гравця",
+            "id": "31",
+            "order": "7",
+            "response": false,
+            "vertices": [
+              {
+                "x": 1850,
+                "y": 870
+              },
+              {
+                "x": 2290,
+                "y": 870
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "description": "Записує результати UC-03",
+            "id": "31",
+            "order": "8",
+            "response": false,
+            "vertices": [
+              {
+                "x": 1850,
+                "y": 1010
+              },
+              {
+                "x": 2290,
+                "y": 1010
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          },
+          {
+            "description": "Ставить completed",
+            "id": "31",
+            "order": "9",
+            "response": false,
+            "vertices": [
+              {
+                "x": 1850,
+                "y": 1140
+              },
+              {
+                "x": 2290,
+                "y": 1140
+              }
+            ],
+            "routing": "Direct",
+            "position": 50
+          }
+        ],
+        "title": "DotaLens — UC-02 «Проаналізувати матч»",
+        "dimensions": {
+          "width": 3100,
+          "height": 1460
+        }
+      }
+    ],
+    "systemContextViews": [
+      {
+        "automaticLayout": {
+          "edgeSeparation": 50,
+          "nodeSeparation": 50,
+          "rankDirection": "LeftRight",
+          "rankSeparation": 100,
+          "vertices": true
+        },
+        "description": "Системний контекст DotaLens",
+        "elements": [
+          {
+            "id": "1",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "2",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "3",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "4",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "5",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "enterpriseBoundaryVisible": true,
+        "key": "Context",
+        "name": "System Context View: DotaLens",
+        "order": 1,
+        "properties": {
+          "structurizr.metadata": "false"
+        },
+        "relationships": [
+          {
+            "id": "21"
+          },
+          {
+            "id": "22"
+          },
+          {
+            "id": "23"
+          },
+          {
+            "id": "24"
+          },
+          {
+            "id": "25"
+          }
+        ],
+        "softwareSystemId": "5",
+        "title": "DotaLens — системний контекст"
+      }
+    ]
+  }
+}
